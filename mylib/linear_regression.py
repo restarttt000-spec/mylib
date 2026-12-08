@@ -15,4 +15,48 @@ def compute_cost(X,y,w,b):
 
 
 def compute_gradient(X,y,w,b):
+    """
+    Gradients of the cost with respect to w and b.
+    X: (m, n) data, y: (m,) targets, w: (n,) weights, b: scalar bias
+    Returns: dj_dw (n,), dj_db (scalar)
+    """
+    m,n=X.shape
+    error=(X@w+b)-y # array of shape(m,)
+    dj_dw=(1/m)*(X.T@error)
+    dj_db=(1/m)*np.sum(error)
+    return dj_dw,dj_db
+
+def gradient_descent(X, y, w_in, b_in, alpha, num_iters,verbose=False):
+    """
+    Runs gradient descent to learn w and b.
+    w_in: (n,) starting weights, b_in: starting bias
+    alpha: learning rate, num_iters: number of steps
+    Returns: w (n,), b (scalar), J_history (list of costs)
+    """
+
+
+    # first create a copy of original w and b
+    w=w_in.copy()
+    b=b_in
+    J_history=[]
+    for i in range(num_iters):
+        dj_dw,dj_db=compute_gradient(X,y,w,b)
+        w=w-alpha*dj_dw
+        b=b-alpha*dj_db
+
+        if i<100000:
+            J_history.append(compute_cost(X,y,w,b))
+        if verbose and i%max(1,num_iters//10)==0:
+            print(f"Iteration {i}: Cost= {J_history[-1]:.4e}")
+    return w,b,J_history
+
+def predict(X, w, b):
+    """
+    Predictions for linear regression.
+    X: (m, n) data, w: (n,) weights, b: scalar bias
+    Returns: (m,) predictions
+    """
+
+    return X@w+b
     
+

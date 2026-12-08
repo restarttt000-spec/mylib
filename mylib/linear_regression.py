@@ -58,5 +58,28 @@ def predict(X, w, b):
     """
 
     return X@w+b
+
+
+class LinearRegression:
+    def __init__(self, alpha=0.01, num_iters=1000, verbose=False):
+        # settings, saved inside the model
+        self.alpha = alpha
+        self.num_iters = num_iters
+        self.verbose = verbose
+        # learned values, empty until fit() is called
+        self.w = None
+        self.b = None
+        self.J_history = None
+
+    def fit(self, X, y):
+        n=X.shape[1]
+        w_init=np.zeros(n)
+        b_init=0.0
+        self.w,self.b,self.J_history=gradient_descent(X,y,w_init,b_init,self.alpha, self.num_iters, self.verbose)
+        return self
+
+    def predict(self, X):
+        return predict(X,self.w,self.b)
+
     
 
